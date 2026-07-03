@@ -560,7 +560,7 @@ class DistributedTrainer:
 
                 # Training step
                 outputs, loss_avg, z_loss_avg, tbi_logs = self.training_step(dataloader=self.current_dataloader)
-
+                
                 # Update consumption tracking for current batch
                 if hasattr(self.current_base_dl, "dataset") and hasattr(self.current_base_dl.dataset, "update_consumption_metrics"):
                     # TODO: only works for BlendableDataset
